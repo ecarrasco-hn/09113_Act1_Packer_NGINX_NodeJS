@@ -1,0 +1,19 @@
+# Normalizar archivos de texto
+* text=auto
+
+# Scripts Linux: conservar LF
+*.sh text eol=lf
+
+# Archivos de c?digo y configuraci?n
+*.js text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+
+# PowerShell en Windows
+*.ps1 text eol=crlf
+
+# Archivos de control Git
+.gitignore text eol=lf
+.gitattributes text eol=lf

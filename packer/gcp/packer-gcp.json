@@ -1,0 +1,79 @@
+
+{
+    "variables": {
+        "gcp_project_id": "{{env `GCP_PROJECT_ID`}}",
+        "gcp_zone": "{{env `GCP_ZONE`}}",
+        "source_image_family": "{{env `GCP_SOURCE_IMAGE_FAMILY`}}",
+        "source_image_project": "{{env `GCP_SOURCE_IMAGE_PROJECT`}}",
+        "builder_machine_type": "{{env `GCP_BUILDER_MACHINE_TYPE`}}",
+        "disk_size_gb": "{{env `GCP_DISK_SIZE_GB`}}",
+        "disk_type": "{{env `GCP_DISK_TYPE`}}",
+        "network": "{{env `GCP_NETWORK`}}",
+        "image_name_prefix": "{{env `GCP_IMAGE_NAME_PREFIX`}}"
+    },
+    "builders": [
+        {
+            "type": "googlecompute",
+            "project_id": "{{user `gcp_project_id`}}",
+            "zone": "{{user `gcp_zone`}}",
+            "source_image_family": "{{user `source_image_family`}}",
+            "source_image_project_id": [
+                "{{user `source_image_project`}}"
+            ],
+            "machine_type": "{{user `builder_machine_type`}}",
+            "disk_size": "{{user `disk_size_gb`}}",
+            "disk_type": "{{user `disk_type`}}",
+            "network": "{{user `network`}}",
+            "ssh_username": "ubuntu",
+            "ssh_timeout": "10m",
+            "image_name": "{{user `image_name_prefix`}}-{{timestamp}}",
+            "image_description": "Imagen UNIR Actividad 1: Ubuntu 24.04 con Node.js y Nginx",
+            "image_labels": {
+                "project": "09113-actividad1",
+                "managed-by": "packer",
+                "environment": "practice"
+            },
+            "tags": [
+                "actividad1-packer"
+            ]
+        }
+    ],
+    "provisioners": [
+        {
+            "type": "shell",
+            "inline": [
+                "mkdir -p /tmp/actividad1"
+            ]
+        },
+        {
+            "type": "file",
+            "source": "app/",
+            "destination": "/tmp/actividad1/"
+        },
+        {
+            "type": "shell",
+            "script": "scripts/install_dependencies.sh"
+        },
+        {
+            "type": "shell",
+            "script": "scripts/configure_nodejs.sh"
+        },
+        {
+            "type": "shell",
+            "script": "scripts/configure_nginx.sh"
+        }
+    ],
+    "post-processors": [
+        [
+            {
+                "type": "manifest",
+                "output": "manifest-gcp.json",
+                "strip_path": true
+            },
+            {
+                "type": "shell-local",
+                "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File deploy/gcp/deploy-gcp.ps1 -ManifestPath manifest-gcp.json"
+            }
+        ]
+    ]
+}

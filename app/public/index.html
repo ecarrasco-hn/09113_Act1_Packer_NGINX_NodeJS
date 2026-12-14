@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14243a">
+  <meta name="description" content="Actividad 1 - Despliegue de Nginx y Node.js mediante Packer">
+  <title>Actividad 1 | Herramientas DevOps - UNIR</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+
+<body>
+  <header class="hero">
+    <div class="topbar">
+      <div class="brand"><span class="terminal-icon">›_</span> UNIR | HERRAMIENTAS DEVOPS</div>
+      <div class="deployment"><span class="status-dot"></span><span id="deployment-label">Comprobando despliegue</span>
+      </div>
+    </div>
+    <div class="heading">
+      <h1>Actividad 1</h1>
+      <p class="subtitle">Despliegue de Nginx y Nodejs mediante una imagen generada por Packer</p>
+      <p class="course">Clase 09113 · Herramientas DevOps</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="student-card" aria-label="Datos del alumno">
+      <div class="student-accent"></div>
+      <div>
+        <p class="eyebrow">ALUMNO</p>
+        <h2>Elvin Eric Carrasco Saravia</h2>
+        <p class="university">Universidad Internacional de La Rioja (UNIR)</p>
+      </div>
+    </section>
+
+    <section class="deployment-section">
+      <h2 class="section-title">Información del despliegue</h2>
+      <div class="status-grid">
+        <article class="status-card">
+          <div class="symbol cloud-symbol">☁</div>
+          <div class="card-copy">
+            <p class="card-label">Plataforma</p>
+            <h3 id="platform">Consultando...</h3>
+            <p class="card-note">Instancia en ejecución</p>
+          </div>
+        </article>
+        <article class="status-card">
+          <div class="symbol ubuntu-symbol">●</div>
+          <div class="card-copy">
+            <p class="card-label">Sistema operativo</p>
+            <h3 id="os-name">Consultando...</h3>
+            <p class="card-note">Versión detectada</p>
+          </div>
+        </article>
+        <article class="status-card">
+          <div class="symbol nginx-symbol">N</div>
+          <div class="card-copy">
+            <p class="card-label">Nginx</p>
+            <h3 id="nginx-state" class="state">Comprobando...</h3>
+            <p class="card-note">Proxy inverso · Puerto 80</p>
+          </div>
+        </article>
+        <article class="status-card">
+          <div class="symbol node-symbol">JS</div>
+          <div class="card-copy">
+            <p class="card-label">Node.js</p>
+            <h3 id="node-state" class="state">Comprobando...</h3>
+            <p class="card-note">Aplicación · Puerto 3000</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="technical-card">
+      <h2 class="section-title">Detalles técnicos</h2>
+      <div class="detail-row"><span>Fecha y hora del servidor</span><strong id="server-time">Consultando...</strong>
+      </div>
+      <div class="detail-row"><span>Nombre de instancia</span><strong id="instance-name">Consultando...</strong></div>
+      <div class="detail-row"><span>Identificador de instancia</span><strong id="instance-id">Consultando...</strong>
+      </div>
+      <div class="detail-row"><span>Región</span><strong id="region">Consultando...</strong></div>
+      <div class="detail-row"><span>Zona</span><strong id="zone">Consultando...</strong></div>
+      <div class="detail-row"><span>Versión del sistema operativo</span><strong id="os-version">Consultando...</strong>
+      </div>
+      <div class="detail-row"><span>Versión Nginx</span><strong id="nginx-version">Consultando...</strong></div>
+      <div class="detail-row"><span>Versión de Node.js</span><strong id="node-version">Consultando...</strong></div>
+    </section>
+
+    <footer>Actividad académica · Maestría en DevOps · UNIR</footer>
+    <p class="refresh-note" id="refresh-note">Información actualizada automáticamente.</p>
+  </main>
+</body>
+
+</html>

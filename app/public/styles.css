@@ -1,0 +1,76 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --navy: #14243a;
+  --navy-deep: #102039;
+  --blue: #1685e8;
+  --text: #172b4d;
+  --muted: #64748b;
+  --line: #dce5ef;
+  --surface: #ffffff;
+  --page: #f1f5fa;
+  --green: #16803c;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.45;
+}
+.hero {
+  color: #fff;
+  background: linear-gradient(115deg, var(--navy-deep), #1a3555);
+  padding: 20px max(24px, calc((100% - 1120px) / 2)) 30px;
+}
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 17px; border-bottom: 1px solid #52647a; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 750; letter-spacing: .025em; }
+.terminal-icon { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 2px solid #60c8f3; border-radius: 7px; color: #60c8f3; font-weight: 800; }
+.deployment { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 20px; background: #145c3b; color: #c9f7db; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: #36d477; }
+.heading { padding-top: 19px; }
+.heading h1 { margin: 0 0 4px; font-size: clamp(28px, 4vw, 38px); line-height: 1.15; }
+.subtitle { margin: 0 0 6px; color: #7dd3fc; font-size: clamp(16px, 2.2vw, 21px); font-weight: 700; }
+.course { margin: 0; color: #e2eaf4; font-size: 15px; }
+.container { width: min(1120px, calc(100% - 40px)); margin: -1px auto 0; padding: 20px 0 24px; }
+.student-card, .status-card, .technical-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 3px 12px rgba(22, 45, 75, .045); }
+.student-card { display: flex; align-items: center; gap: 20px; padding: 19px 24px; }
+.student-accent { width: 7px; align-self: stretch; min-height: 72px; border-radius: 8px; background: var(--blue); }
+.eyebrow { margin: 0 0 2px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .06em; }
+.student-card h2 { margin: 0; color: #17345c; font-size: clamp(22px, 3vw, 30px); line-height: 1.2; }
+.university { margin: 5px 0 0; color: #52647a; font-size: 14px; }
+.deployment-section { margin-top: 22px; }
+.section-title { margin: 0 0 13px; font-size: 21px; color: var(--navy); }
+.status-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.status-card { display: flex; align-items: center; min-height: 108px; padding: 15px 18px; gap: 17px; }
+.symbol { display: grid; place-items: center; width: 62px; min-width: 62px; height: 62px; border-right: 1px solid #cbd5e1; padding-right: 16px; font-weight: 800; font-size: 31px; }
+.cloud-symbol { color: #2878d0; font-size: 40px; }
+.ubuntu-symbol { color: #e95420; font-size: 43px; }
+.nginx-symbol { color: #fff; background: #159447; border-radius: 13px; width: 43px; min-width: 43px; height: 43px; padding: 0; border: 0; font-size: 28px; }
+.node-symbol { color: #fff; background: #263b2d; border-radius: 50%; width: 43px; min-width: 43px; height: 43px; padding: 0; border: 0; font-size: 17px; }
+.card-copy { min-width: 0; }
+.card-label, .card-note { margin: 0; color: var(--muted); font-size: 13px; }
+.card-copy h3 { margin: 2px 0 3px; color: var(--text); font-size: 18px; overflow-wrap: anywhere; }
+.card-copy h3.state { color: var(--green); }
+.technical-card { margin-top: 17px; padding: 17px 20px 9px; }
+.technical-card .section-title { margin-bottom: 8px; }
+.detail-row { display: flex; justify-content: space-between; gap: 20px; padding: 11px 2px; border-top: 1px solid var(--line); font-size: 14px; }
+.detail-row span { color: var(--muted); }
+.detail-row strong { text-align: right; color: var(--text); overflow-wrap: anywhere; }
+footer { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 22px; color: #52647a; font-size: 14px; text-align: center; }
+footer::before, footer::after { content: ""; height: 1px; flex: 1; background: #cbd5e1; }
+.refresh-note { margin: 7px 0 0; color: #8492a6; text-align: center; font-size: 11px; }
+@media (max-width: 640px) {
+  .hero { padding: 16px 18px 24px; }
+  .topbar { align-items: flex-start; }
+  .brand { font-size: 13px; }
+  .deployment { font-size: 11px; padding: 5px 8px; }
+  .container { width: calc(100% - 24px); padding-top: 13px; }
+  .student-card { padding: 16px; gap: 13px; }
+  .status-grid { grid-template-columns: 1fr; gap: 10px; }
+  .status-card { min-height: 94px; }
+  .technical-card { padding: 15px 14px 7px; }
+  .detail-row { flex-direction: column; gap: 3px; padding: 9px 2px; }
+  .detail-row strong { text-align: left; }
+  footer { font-size: 12px; gap: 8px; }
+}

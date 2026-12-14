@@ -1,0 +1,81 @@
+{
+    "variables": {
+        "azure_location": "{{env `AZURE_LOCATION`}}",
+        "azure_temp_resource_group": "{{env `AZURE_TEMP_RESOURCE_GROUP`}}",
+        "azure_image_resource_group": "{{env `AZURE_IMAGE_RESOURCE_GROUP`}}",
+        "azure_build_vm_size": "{{env `AZURE_BUILD_VM_SIZE`}}",
+        "azure_ssh_username": "{{env `AZURE_SSH_USERNAME`}}",
+        "azure_image_publisher": "{{env `AZURE_IMAGE_PUBLISHER`}}",
+        "azure_image_offer": "{{env `AZURE_IMAGE_OFFER`}}",
+        "azure_image_sku": "{{env `AZURE_IMAGE_SKU`}}",
+        "azure_image_version": "{{env `AZURE_IMAGE_VERSION`}}",
+        "azure_image_name": "{{env `AZURE_IMAGE_NAME`}}"
+    },
+    "builders": [
+        {
+            "type": "azure-arm",
+            "use_azure_cli_auth": true,
+            "os_type": "Linux",
+            "location": "{{user `azure_location`}}",
+            "temp_resource_group_name": "{{user `azure_temp_resource_group`}}",
+            "vm_size": "{{user `azure_build_vm_size`}}",
+            "image_publisher": "{{user `azure_image_publisher`}}",
+            "image_offer": "{{user `azure_image_offer`}}",
+            "image_sku": "{{user `azure_image_sku`}}",
+            "image_version": "{{user `azure_image_version`}}",
+            "managed_image_resource_group_name": "{{user `azure_image_resource_group`}}",
+            "managed_image_name": "{{user `azure_image_name`}}-{{timestamp}}",
+            "managed_image_storage_account_type": "Standard_LRS",
+            "communicator": "ssh",
+            "ssh_username": "{{user `azure_ssh_username`}}",
+            "ssh_timeout": "10m",
+            "polling_duration_timeout": "30m",
+            "azure_tags": {
+                "Name": "UNIR-Actividad1-Nginx-NodeJS",
+                "Project": "09113-Actividad1",
+                "ManagedBy": "Packer",
+                "Environment": "Practice"
+            }
+        }
+    ],
+    "provisioners": [
+        {
+            "type": "shell",
+            "inline": [
+                "mkdir -p /tmp/actividad1"
+            ]
+        },
+        {
+            "type": "file",
+            "source": "app/",
+            "destination": "/tmp/actividad1/"
+        },
+        {
+            "type": "shell",
+            "script": "scripts/install_dependencies.sh"
+        },
+        {
+            "type": "shell",
+            "script": "scripts/configure_nodejs.sh"
+        },
+        {
+            "type": "shell",
+            "script": "scripts/configure_nginx.sh"
+        },
+        {
+            "type": "shell",
+            "execute_command": "chmod +x {{ .Path }}; {{ .Vars }} sudo -E sh '{{ .Path }}'",
+            "inline": [
+                "/usr/sbin/waagent -force -deprovision+user && export HISTSIZE=0 && sync"
+            ],
+            "inline_shebang": "/bin/sh -x"
+        }
+    ],
+    "post-processors": [
+        {
+            "type": "manifest",
+            "output": "manifest-azure.json",
+            "strip_path": true
+        }
+    ]
+}

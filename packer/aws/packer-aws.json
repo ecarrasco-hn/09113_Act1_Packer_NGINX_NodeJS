@@ -1,0 +1,69 @@
+{
+    "variables": {
+        "aws_region": "{{env `AWS_REGION`}}",
+        "aws_profile": "{{env `AWS_PROFILE`}}",
+        "source_ami": "{{env `SOURCE_AMI`}}",
+        "instance_type": "{{env `PACKER_INSTANCE_TYPE`}}",
+        "subnet_id": "{{env `PACKER_SUBNET_ID`}}",
+        "ami_name": "{{env `AMI_NAME`}}"
+    },
+    "builders": [
+        {
+            "type": "amazon-ebs",
+            "profile": "{{user `aws_profile`}}",
+            "region": "{{user `aws_region`}}",
+            "source_ami": "{{user `source_ami`}}",
+            "instance_type": "{{user `instance_type`}}",
+            "ssh_username": "ubuntu",
+            "ssh_interface": "public_ip",
+            "ssh_timeout": "10m",
+            "temporary_security_group_source_public_ip": true,
+            "ami_name": "{{user `ami_name`}}-{{timestamp}}",
+            "subnet_id": "{{user `subnet_id`}}",
+            "associate_public_ip_address": true,
+            "ami_description": "Imagen UNIR Actividad 1: Ubuntu 24.04 con Node.js y Nginx",
+            "tags": {
+                "Name": "UNIR-Actividad1-Nginx-NodeJS",
+                "Project": "09113-Actividad1",
+                "ManagedBy": "Packer",
+                "Environment": "Practice"
+            }
+        }
+    ],
+    "provisioners": [
+        {
+            "type": "shell",
+            "inline": [
+                "mkdir -p /tmp/actividad1"
+            ]
+        },
+        {
+            "type": "file",
+            "source": "app/",
+            "destination": "/tmp/actividad1/"
+        },
+        {
+            "type": "shell",
+            "script": "scripts/install_dependencies.sh"
+        },
+        {
+            "type": "shell",
+            "script": "scripts/configure_nodejs.sh"
+        },
+        {
+            "type": "shell",
+            "script": "scripts/configure_nginx.sh"
+        }
+    ],
+    "post-processors": [
+        {
+            "type": "manifest",
+            "output": "manifest.json",
+            "strip_path": true
+        },
+        {
+            "type": "shell-local",            
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File deploy/aws/deploy-aws.ps1"
+        }
+    ]    
+}
